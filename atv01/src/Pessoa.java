@@ -1,3 +1,5 @@
+import java.util.Calendar;
+
 public class Pessoa {
     String nome;
     int idade;
@@ -5,6 +7,7 @@ public class Pessoa {
     double altura;
     double peso;
     double IMC;
+    Data data_nascimento; 
 
 
 
@@ -61,6 +64,9 @@ public class Pessoa {
     }
 
 
+    public Pessoa(String nome2, String sobrenome2, Data dataNasc, double altura2, double peso2) {
+        //TODO Auto-generated constructor stub
+    }
     public void calculaIMC() {
         this.IMC = this.peso / (this.altura * this.altura);
     }
@@ -83,7 +89,16 @@ public class Pessoa {
     }
 
    
-
+    public int calculaIdade(Data nasc) {
+        Calendar hoje = Calendar.getInstance();
+        int idadeCalculada = hoje.get(Calendar.YEAR) - nasc.ano;
+        
+        if (hoje.get(Calendar.MONTH) + 1 < nasc.mes || 
+           (hoje.get(Calendar.MONTH) + 1 == nasc.mes && hoje.get(Calendar.DAY_OF_MONTH) < nasc.dia)) {
+            idadeCalculada--;
+        }
+        return idadeCalculada;
+    }
 
 
 
